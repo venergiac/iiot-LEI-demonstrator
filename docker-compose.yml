@@ -1,0 +1,38 @@
+version: '3.8'
+services:
+  cloud-llm:
+    build: ./cloud_llm_service
+    container_name: cloud_llm
+    ports:
+      - "5001:5001"
+    networks:
+      - lei_net
+    environment:
+      - FLASK_ENV=development
+
+  edge-device:
+    build: ./edge_device
+    container_name: edge_device
+    depends_on:
+      - cloud-llm
+    volumes:
+      - ./data:/app/data
+
+    networks:
+      - lei_net
+
+    environment:
+      - LLM_API_URL=http://cloud-llm:5001
+      - DATA_TYPE=temp_humidity
+
+
+
+
+
+networks:
+
+
+  lei_net:
+
+
+    driver: bridge
